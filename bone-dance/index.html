@@ -26,7 +26,7 @@ function status(s){$('status').textContent=s;}
 
 const PACK_KEYS=['head','jaw','eyeL','eyeR','body','upperL','lowerL','handL','upperR','lowerR','handR','pelvis','upperLegL','lowerLegL','upperLegR','lowerLegR'];
 const PACK_DIM={head:[133,163,.5,.91],jaw:[75,56,.5,.2],eyeL:[42,34,.5,.5],eyeR:[42,34,.5,.5],body:[126,145,.5,.10],upperL:[56,84,.5,.1],lowerL:[49,75,.5,.12],handL:[44,51,.5,.12],upperR:[56,84,.5,.1],lowerR:[49,75,.5,.12],handR:[44,51,.5,.12],pelvis:[111,66,.5,.12],upperLegL:[57,94,.5,.08],lowerLegL:[60,106,.5,.08],upperLegR:[57,94,.5,.08],lowerLegR:[60,106,.5,.08]};
-const ROT={upperL:-25,lowerL:-25,handL:75,upperR:25,lowerR:25,handR:-75,upperLegL:12,upperLegR:-12};
+const ROT={upperL:-25,lowerL:25,handL:75,upperR:25,lowerR:-25,handR:-75,upperLegL:12,upperLegR:-12};
 function canvas(w,h){let a=document.createElement('canvas');a.width=w;a.height=h;return a;}
 function cropAlpha(src){let x=src.getContext('2d',{willReadFrequently:true}),w=src.width,h=src.height,d=x.getImageData(0,0,w,h),a=d.data;let l=w,r=-1,u=h,b=-1;for(let j=0;j<h;j++)for(let i=0;i<w;i++){if(a[(j*w+i)*4+3]>35){l=Math.min(l,i);r=Math.max(r,i);u=Math.min(u,j);b=Math.max(b,j);}}if(r<l)return src;let out=canvas(r-l+1,b-u+1);out.getContext('2d').drawImage(src,l,u,out.width,out.height,0,0,out.width,out.height);return out;}
 function cleanCell(im,i){let col=i%4,row=Math.floor(i/4),cw=im.width/4,ch=im.height/4,margin=Math.max(2,Math.round(cw*.012));let w=Math.round(cw)-2*margin,h=Math.round(ch)-2*margin,cell=canvas(w,h),cx=cell.getContext('2d',{willReadFrequently:true});cx.drawImage(im,Math.round(col*cw)+margin,Math.round(row*ch)+margin,w,h,0,0,w,h);
